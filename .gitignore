@@ -1,0 +1,10 @@
+.ai_key
+.tg_token
+.tg_chat_id
+*.key
+*secret*
+*token*
+*password*
+*.pem
+.env
+*.bak*
