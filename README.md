@@ -1,18 +1,21 @@
 # SOC AI Triage Lab
 
-مشروع SOC مصغّر على AWS باستخدام Wazuh، مع طبقة AI (Gemini) بتحلل التنبيهات الخطيرة وتشرحها بالعربي، وتبعتها على Telegram.
+A mini SOC (Blue Team) lab on AWS built on Wazuh, with an AI layer (Gemini) that analyzes high-severity alerts and explains them in plain language, then sends the results to Telegram.
 
-## المحتوى
-- `integrations/custom-ai-triage`: سكريبت تكامل Gemini مع Wazuh (تحليل، ربط أحداث، إعادة محاولة).
-- `rules/local_rules.xml`: القواعد المخصصة (كشف ملفات خبيثة، SQL Injection، تكامل AI).
+## Contents
 
-## ملاحظة أمان
-السكريبت بيقرا المفاتيح والـ Tokens من ملفات منفصلة خارج هذا الريبو (`.ai_key`, `.tg_token`, `.tg_chat_id`)، ومفيش أي سر مكتوب هنا مباشرة.
+- `integrations/custom-ai-triage`: Gemini integration script for Wazuh (analysis, event correlation, retry logic).
+- `rules/local_rules.xml`: Custom Wazuh rules (malicious file detection, SQL Injection, AI triage integration).
 
-## السيناريوهات المدعومة
-1. كشف ملف خبيث (VirusTotal) ومسح تلقائي.
-2. كشف IP خبيث (AlienVault) وحظر تلقائي.
-3. كشف SSH Brute Force وحظر تلقائي.
-4. كشف SQL Injection بقاعدة مخصصة.
+## Security Note
 
-كل تنبيه خطورته 10 فأعلى بيتحلل بالـ AI ويظهر في Wazuh Dashboard وعلى Telegram.
+The script reads API keys and tokens from separate files kept outside this repository (`.ai_key`, `.tg_token`, `.tg_chat_id`). No secrets are stored in this repo.
+
+## Supported Scenarios
+
+- Malicious file detection (VirusTotal) with automatic removal.
+- Malicious IP detection (AlienVault) with automatic blocking.
+- SSH brute force detection with automatic blocking.
+- SQL Injection detection using a custom rule.
+
+Every alert with severity level 10 or higher is analyzed by the AI and shown in the Wazuh Dashboard and on Telegram. The AI only explains and recommends; it never blocks or deletes anything on its own.
