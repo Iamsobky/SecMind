@@ -1,21 +1,35 @@
-# SOC AI Triage Lab
+# SecMind — AI-Augmented SOC on Wazuh
 
-A mini SOC (Blue Team) lab on AWS built on Wazuh, with an AI layer (Gemini) that analyzes high-severity alerts and explains them in plain language, then sends the results to Telegram.
+**Graduation Project — Digital Egypt Pioneers Initiative (DEPI)**  
+**Track:** Cyber Security Incident Response Analyst · **Group:** `GHR5_ISS2_S1_Odd`  
+**Supervisor:** Eng. Shehab Elbatal
 
-## Contents
+SecMind is an AI-augmented mini SOC (Blue Team) built on **Wazuh SIEM**, enhanced with a **Google Gemini** triage layer that analyzes high-severity alerts (`Level >= 10`), correlates related events, maps them to MITRE ATT&CK, and delivers plain-language explanations and remediation guidance to the Wazuh Dashboard and Telegram.
 
-- `integrations/custom-ai-triage`: Gemini integration script for Wazuh (analysis, event correlation, retry logic).
-- `rules/local_rules.xml`: Custom Wazuh rules (malicious file detection, SQL Injection, AI triage integration).
+> **Core Design Principle — AI advises. Rules act.**  
+> Wazuh rules and Active Response handle detection and automated containment; the AI layer only explains, correlates, and recommends.
+
+## Repository Contents
+
+- `integrations/custom-ai-triage`: Python integration script for Wazuh Manager (Gemini LLM analysis, incident correlation, retry/fallback logic, rate control, and Telegram alerting).
+- `rules/local_rules.xml`: Custom Wazuh detection and alert rules (malicious file detection, SQL Injection behavior matching, and AI triage trigger rules).
+
+## Supported Detection & Response Scenarios
+
+- **Malicious File Detection (VirusTotal):** Hash lookup on file changes with automatic malware removal (`remove-threat`).
+- **Malicious IP Detection (AlienVault OTX):** CDB blocklist matching with timed firewall blocking (`firewall-drop`).
+- **SSH Brute Force:** Failed-login threshold detection with automatic IP blocking.
+- **SQL Injection:** Custom behavior-based Wazuh rule matching web attack payloads.
 
 ## Security Note
 
-The script reads API keys and tokens from separate files kept outside this repository (`.ai_key`, `.tg_token`, `.tg_chat_id`). No secrets are stored in this repo.
+All API keys and tokens are read from separate files stored outside the repository (`.ai_key`, `.tg_token`, `.tg_chat_id` under `/var/ossec/integrations/`) and are excluded via `.gitignore`. No secrets or credentials are committed to this repository.
 
-## Supported Scenarios
+## Team Members
 
-- Malicious file detection (VirusTotal) with automatic removal.
-- Malicious IP detection (AlienVault) with automatic blocking.
-- SSH brute force detection with automatic blocking.
-- SQL Injection detection using a custom rule.
-
-Every alert with severity level 10 or higher is analyzed by the AI and shown in the Wazuh Dashboard and on Telegram. The AI only explains and recommends; it never blocks or deletes anything on its own.
+- **Omar Akram El-Sobky** (Team Leader)
+- **Omar Abdelaziem Soliman**
+- **Yasmin Nazih**
+- **Radwa Hassan**
+- **Ahmad Mohamed**
+- **Salma Ahmed**
